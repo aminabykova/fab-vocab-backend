@@ -1,0 +1,309 @@
+openapi: 3.0.0
+info:
+  title: FabVocab API
+  version: 2.0.0
+  description: Authenticated FabVocab REST API, Telegram webhook and AI generation.
+servers:
+  - url: https://d5d0gc015c4cuv4g8bgv.ccx97b51.apigw.yandexcloud.net
+paths:
+  /auth/signup:
+    post:
+      operationId: signup
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/JsonObject'}
+      responses: {'201': {description: Account created}, '400': {description: Invalid input}}
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4eu719c0oan9eaqfi4a
+        tag: $latest
+        service_account_id: aje4e2el4k6de594rfbr
+        payload_format_version: '1.0'
+    options:
+      operationId: signupPreflight
+      responses: {'200': {description: CORS preflight}}
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4eu719c0oan9eaqfi4a
+        tag: $latest
+        service_account_id: aje4e2el4k6de594rfbr
+        payload_format_version: '1.0'
+  /auth/login:
+    post:
+      operationId: login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/JsonObject'}
+      responses: {'200': {description: Signed in}, '401': {description: Invalid credentials}}
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4eu719c0oan9eaqfi4a
+        tag: $latest
+        service_account_id: aje4e2el4k6de594rfbr
+        payload_format_version: '1.0'
+    options:
+      operationId: loginPreflight
+      responses: {'200': {description: CORS preflight}}
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4eu719c0oan9eaqfi4a
+        tag: $latest
+        service_account_id: aje4e2el4k6de594rfbr
+        payload_format_version: '1.0'
+  /auth/logout:
+    post:
+      operationId: logout
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/JsonObject'}
+      responses: {'200': {description: Signed out}}
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4eu719c0oan9eaqfi4a
+        tag: $latest
+        service_account_id: aje4e2el4k6de594rfbr
+        payload_format_version: '1.0'
+    options:
+      operationId: logoutPreflight
+      responses: {'200': {description: CORS preflight}}
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4eu719c0oan9eaqfi4a
+        tag: $latest
+        service_account_id: aje4e2el4k6de594rfbr
+        payload_format_version: '1.0'
+  /auth/me:
+    get:
+      operationId: me
+      responses: {'200': {description: Current account}, '401': {description: Authentication required}}
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4eu719c0oan9eaqfi4a
+        tag: $latest
+        service_account_id: aje4e2el4k6de594rfbr
+        payload_format_version: '1.0'
+    options:
+      operationId: mePreflight
+      responses: {'200': {description: CORS preflight}}
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4eu719c0oan9eaqfi4a
+        tag: $latest
+        service_account_id: aje4e2el4k6de594rfbr
+        payload_format_version: '1.0'
+  /auth/link-code:
+    post:
+      operationId: linkCode
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/JsonObject'}
+      responses: {'201': {description: One-time Telegram link code}}
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4eu719c0oan9eaqfi4a
+        tag: $latest
+        service_account_id: aje4e2el4k6de594rfbr
+        payload_format_version: '1.0'
+    options:
+      operationId: linkCodePreflight
+      responses: {'200': {description: CORS preflight}}
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4eu719c0oan9eaqfi4a
+        tag: $latest
+        service_account_id: aje4e2el4k6de594rfbr
+        payload_format_version: '1.0'
+  /account/daily:
+    patch:
+      operationId: dailySettings
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/JsonObject'}
+      responses: {'200': {description: Setting updated}}
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4eu719c0oan9eaqfi4a
+        tag: $latest
+        service_account_id: aje4e2el4k6de594rfbr
+        payload_format_version: '1.0'
+    options:
+      operationId: dailyPreflight
+      responses: {'200': {description: CORS preflight}}
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4eu719c0oan9eaqfi4a
+        tag: $latest
+        service_account_id: aje4e2el4k6de594rfbr
+        payload_format_version: '1.0'
+  /words:
+    get:
+      operationId: listWords
+      responses: {'200': {description: Personal words and drafts}}
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4eu719c0oan9eaqfi4a
+        tag: $latest
+        service_account_id: aje4e2el4k6de594rfbr
+        payload_format_version: '1.0'
+    post:
+      operationId: createWord
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/JsonObject'}
+      responses: {'201': {description: Word created}, '409': {description: Duplicate}}
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4eu719c0oan9eaqfi4a
+        tag: $latest
+        service_account_id: aje4e2el4k6de594rfbr
+        payload_format_version: '1.0'
+    options:
+      operationId: wordsPreflight
+      responses: {'200': {description: CORS preflight}}
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4eu719c0oan9eaqfi4a
+        tag: $latest
+        service_account_id: aje4e2el4k6de594rfbr
+        payload_format_version: '1.0'
+  /words/{id}:
+    parameters:
+      - {name: id, in: path, required: true, schema: {type: string}}
+    put:
+      operationId: updateWord
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/JsonObject'}
+      responses: {'200': {description: Word updated}, '404': {description: Not found}}
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4eu719c0oan9eaqfi4a
+        tag: $latest
+        service_account_id: aje4e2el4k6de594rfbr
+        payload_format_version: '1.0'
+    delete:
+      operationId: deleteWord
+      responses: {'200': {description: Word deleted}}
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4eu719c0oan9eaqfi4a
+        tag: $latest
+        service_account_id: aje4e2el4k6de594rfbr
+        payload_format_version: '1.0'
+    options:
+      operationId: wordPreflight
+      responses: {'200': {description: CORS preflight}}
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4eu719c0oan9eaqfi4a
+        tag: $latest
+        service_account_id: aje4e2el4k6de594rfbr
+        payload_format_version: '1.0'
+  /words/{id}/answer:
+    parameters:
+      - {name: id, in: path, required: true, schema: {type: string}}
+    post:
+      operationId: recordAnswer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/JsonObject'}
+      responses: {'200': {description: Answer and progress saved}}
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4eu719c0oan9eaqfi4a
+        tag: $latest
+        service_account_id: aje4e2el4k6de594rfbr
+        payload_format_version: '1.0'
+    options:
+      operationId: answerPreflight
+      responses: {'200': {description: CORS preflight}}
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4eu719c0oan9eaqfi4a
+        tag: $latest
+        service_account_id: aje4e2el4k6de594rfbr
+        payload_format_version: '1.0'
+  /ai/define:
+    post:
+      operationId: aiDefine
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/JsonObject'}
+      responses: {'200': {description: AI definition}}
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4eu719c0oan9eaqfi4a
+        tag: $latest
+        service_account_id: aje4e2el4k6de594rfbr
+        payload_format_version: '1.0'
+    options:
+      operationId: definePreflight
+      responses: {'200': {description: CORS preflight}}
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4eu719c0oan9eaqfi4a
+        tag: $latest
+        service_account_id: aje4e2el4k6de594rfbr
+        payload_format_version: '1.0'
+  /ai/example:
+    post:
+      operationId: aiExample
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/JsonObject'}
+      responses: {'200': {description: Unsaved AI example preview}}
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4eu719c0oan9eaqfi4a
+        tag: $latest
+        service_account_id: aje4e2el4k6de594rfbr
+        payload_format_version: '1.0'
+    options:
+      operationId: examplePreflight
+      responses: {'200': {description: CORS preflight}}
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4eu719c0oan9eaqfi4a
+        tag: $latest
+        service_account_id: aje4e2el4k6de594rfbr
+        payload_format_version: '1.0'
+  /telegram:
+    post:
+      operationId: telegramWebhook
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/JsonObject'}
+      responses: {'200': {description: Update accepted}}
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4eu719c0oan9eaqfi4a
+        tag: $latest
+        service_account_id: aje4e2el4k6de594rfbr
+        payload_format_version: '1.0'
+components:
+  schemas:
+    JsonObject:
+      type: object
+      additionalProperties: true
